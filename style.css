@@ -1,0 +1,954 @@
+/* ---------- Basic reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  background: #fff6e5;
+  color: #5a5048;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  background: #fff6e5;
+  border-bottom: 1px solid #f6e3c0;
+}
+
+.navbar a {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #5a5048;
+}
+
+.navbar a:hover {
+  color: #b04a25;
+}
+
+/* ---------- Slide and board ---------- */
+.slide {
+  min-height: 100vh;
+  padding-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+#s1 {
+  background: linear-gradient(#fff7e6, #fdebcb);
+}
+
+.board {
+  position: relative;
+  flex: none;
+  width: 1142px;
+  height: 646px;
+}
+
+/* every item placed on the board */
+.at {
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* ---------- Header and footer ---------- */
+.brand,
+.tag {
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+}
+
+.brand {
+  left: 40px;
+  top: 24px;
+  font-size: 11px;
+}
+
+.tag {
+  left: 817px;
+  top: 24px;
+  width: 200px;
+  font-size: 9.3px;
+  color: #b04a25;
+  text-align: right;
+}
+
+footer {
+  left: 40px;
+  top: 600px;
+  width: 1052px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 42px;
+  border-top: 1px solid #f6e3c0;
+  font-size: 11px;
+}
+
+.page {
+  margin-right: 30px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Text styles ---------- */
+.eyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: #b04a25;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-optical-sizing: auto;
+}
+
+.hero-title {
+  font-size: 94px;
+  line-height: 89px;
+  letter-spacing: -0.02em;
+}
+
+.t44 {
+  font-size: 44px;
+  line-height: 62px;
+  letter-spacing: -0.015em;
+}
+
+.t50 {
+  font-size: 50px;
+  line-height: 56px;
+  letter-spacing: -0.015em;
+}
+
+.t22 {
+  font-size: 22px;
+  line-height: 32px;
+}
+
+.lead {
+  font-size: 16px;
+  line-height: 25.5px;
+}
+
+.lead.big {
+  font-size: 18.4px;
+  line-height: 30.5px;
+}
+
+.mid {
+  font-size: 13.9px;
+  line-height: 23px;
+}
+
+.small {
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.note {
+  font-size: 13.8px;
+  line-height: 20px;
+}
+
+.hand {
+  font-family: "Caveat", cursive;
+  font-weight: 400;
+}
+
+.cta {
+  font-size: 25px;
+  line-height: 32px;
+  color: #b04a25;
+  text-decoration: none;
+  rotate: -1deg;
+}
+
+a.cta:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid #b04a25;
+  outline-offset: 4px;
+}
+
+.chapters {
+  font-size: 29px;
+  line-height: 40px;
+  color: #b04a25;
+  rotate: -1deg;
+}
+
+/* ---------- Postcards ---------- */
+.card {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(90, 70, 40, 0.14);
+}
+
+.card .photo {
+  position: absolute;
+}
+
+figcaption {
+  position: absolute;
+  left: 20px;
+  font: 400 20px/26px "Caveat", cursive;
+}
+
+.tape {
+  height: 22px;
+  background: #fce3ac;
+  z-index: 2;
+}
+
+.info {
+  position: absolute;
+  left: 14px;
+  top: 162px;
+}
+
+.info span {
+  display: block;
+  font-size: 9.8px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #b04a25;
+}
+
+.info h3 {
+  font-size: 23px;
+  line-height: 32px;
+  margin-top: 7px;
+}
+
+.info p {
+  font-size: 12.8px;
+  line-height: 22px;
+}
+
+/* destination cards (slide 2) */
+.dest {
+  width: 245px;
+  height: 275px;
+}
+
+.dest .photo {
+  left: 10px;
+  top: 10px;
+  width: 225px;
+  height: 141px;
+  aspect-ratio: 225 / 141;
+}
+
+/* food cards (slide 4) */
+.food {
+  width: 332px;
+  height: 229px;
+}
+
+.food .photo {
+  left: 10px;
+  top: 10px;
+  width: 312px;
+  height: 175px;
+  aspect-ratio: 312 / 175;
+}
+
+.food figcaption {
+  top: 192px;
+}
+
+/* ---------- Image placeholders ---------- */
+.ph {
+  overflow: hidden;
+  background: repeating-linear-gradient(45deg, #e9dcc3 0 12px, #e3d4b8 12px 24px);
+}
+
+.ph::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  text-align: center;
+}
+
+.ph img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Numbered list (slide 5) ---------- */
+.row {
+  left: 40px;
+  width: 560px;
+  height: 71px;
+}
+
+.row > * {
+  position: absolute;
+}
+
+.row .num {
+  left: 5px;
+  top: 5px;
+  font: 400 22px/30px "Caveat", cursive;
+  color: #b04a25;
+}
+
+.row h3 {
+  left: 64px;
+  top: 4px;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.row p {
+  left: 242px;
+  top: 6px;
+  font-size: 12px;
+  line-height: 21px;
+}
+
+/* line under each row */
+.row::after {
+  content: "";
+  position: absolute;
+  left: 62px;
+  right: 0;
+  bottom: 15px;
+  border-bottom: 1px solid #f6e3c0;
+}
+
+/* no line under the last row */
+.last-row::after {
+  display: none;
+}
+
+/* ---------- Video and notebook (slide 6) ---------- */
+.video {
+  width: 605px;
+  height: 281px;
+}
+
+.video video {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  object-fit: contain;
+}
+
+
+.label {
+  font-size: 9.5px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: #b04a25;
+}
+
+.notebook {
+  width: 402px;
+  height: 330px;
+  background: #fff;
+  padding: 18px 22px;
+}
+
+.notebook .label {
+  display: block;
+}
+
+.notebook blockquote {
+  margin-top: 18px;
+  padding-bottom: 10px;
+  width: 345px;
+  border-bottom: 1px solid #f6e3c0;
+  font-weight: 600;
+  font-size: 23.5px;
+  line-height: 30.5px;
+}
+
+.notebook h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.notebook p,
+.credit p {
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.notebook p {
+  margin-top: 9px;
+}
+
+/* ---------- Credits (slide 7) ---------- */
+.frame {
+  top: 205px;
+  width: 341px;
+  height: 206px;
+  background: #fff;
+  padding: 10px;
+}
+
+.shot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.credit {
+  top: 511px;
+  width: 341px;
+}
+
+.credit .label {
+  display: block;
+}
+
+.credit p {
+  margin-top: 11px;
+}
+
+/* =====================================================
+   POSITIONS OF EACH ITEM (left, top, size, tilt, delay)
+   ===================================================== */
+
+/* ---------- Slide 1 ---------- */
+.s1-eyebrow {
+  left: 40px;
+  top: 114px;
+  transition-delay: 0s;
+}
+
+.s1-title {
+  left: 40px;
+  top: 148px;
+  transition-delay: 0.1s;
+}
+
+.s1-lead {
+  left: 43px;
+  top: 363px;
+  transition-delay: 0.2s;
+}
+
+.s1-cta {
+  left: 43px;
+  top: 481px;
+  transition-delay: 0.3s;
+}
+
+.s1-card {
+  left: 612px;
+  top: 111px;
+  width: 437px;
+  height: 442px;
+  rotate: 3deg;
+  transition-delay: 0.25s;
+}
+
+.s1-card .photo {
+  left: 13px;
+  top: 13px;
+  width: 411px;
+  height: 364px;
+  aspect-ratio: 411 / 364;
+}
+
+.s1-card figcaption {
+  top: 391px;
+}
+
+.s1-tape {
+  left: 794px;
+  top: 90px;
+  width: 84px;
+  rotate: 6deg;
+  transition-delay: 0.65s;
+}
+
+/* ---------- Slide 2 ---------- */
+.s2-eyebrow {
+  left: 40px;
+  top: 82px;
+  transition-delay: 0s;
+}
+
+.s2-title {
+  left: 40px;
+  top: 106px;
+  transition-delay: 0.08s;
+}
+
+.s2-lead {
+  left: 42px;
+  top: 172px;
+  transition-delay: 0.16s;
+}
+
+.s2-chapters {
+  left: 833px;
+  top: 105px;
+  transition-delay: 0.2s;
+}
+
+.s2-small {
+  left: 816px;
+  top: 158px;
+  transition-delay: 0.26s;
+}
+
+.s2-card-1 {
+  left: 40.5px;
+  top: 286.5px;
+  rotate: 1.2deg;
+  transition-delay: 0.15s;
+}
+
+.s2-card-2 {
+  left: 435px;
+  top: 281.5px;
+  rotate: -1.3deg;
+  transition-delay: 0.33s;
+}
+
+.s2-card-3 {
+  left: 829.5px;
+  top: 275.5px;
+  rotate: 0.7deg;
+  transition-delay: 0.51s;
+}
+
+/* ---------- Slide 3 ---------- */
+.s3-card {
+  left: 52px;
+  top: 93.5px;
+  width: 488px;
+  height: 444px;
+  rotate: -1.5deg;
+  transition-delay: 0s;
+}
+
+.s3-card .photo {
+  left: 13px;
+  top: 13px;
+  width: 462px;
+  height: 367px;
+  aspect-ratio: 462 / 367;
+}
+
+.s3-card figcaption {
+  top: 408px;
+}
+
+.s3-tape {
+  left: 228.5px;
+  top: 91.5px;
+  width: 91px;
+  rotate: 7.5deg;
+  transition-delay: 0.65s;
+}
+
+.s3-eyebrow {
+  left: 598px;
+  top: 101px;
+  transition-delay: 0.1s;
+}
+
+.s3-title {
+  left: 596px;
+  top: 140px;
+  transition-delay: 0.18s;
+}
+
+.s3-lead {
+  left: 598px;
+  top: 281px;
+  transition-delay: 0.26s;
+}
+
+.s3-mid {
+  left: 598px;
+  top: 405px;
+  transition-delay: 0.34s;
+}
+
+.s3-cta {
+  left: 599px;
+  top: 512px;
+  transition-delay: 0.42s;
+}
+
+/* ---------- Slide 4 ---------- */
+.s4-eyebrow {
+  left: 40px;
+  top: 82px;
+  transition-delay: 0s;
+}
+
+.s4-title {
+  left: 40px;
+  top: 112px;
+  transition-delay: 0.08s;
+}
+
+.s4-lead {
+  left: 40px;
+  top: 191px;
+  transition-delay: 0.16s;
+}
+
+.s4-card-1 {
+  left: 42px;
+  top: 285.5px;
+  rotate: 0.9deg;
+  transition-delay: 0.15s;
+}
+
+.s4-card-2 {
+  left: 403.5px;
+  top: 280.5px;
+  rotate: -0.8deg;
+  transition-delay: 0.33s;
+}
+
+.s4-card-3 {
+  left: 757px;
+  top: 284.5px;
+  rotate: 0.5deg;
+  transition-delay: 0.51s;
+}
+
+.s4-note {
+  left: 41px;
+  top: 548px;
+  transition-delay: 0.4s;
+}
+
+/* ---------- Slide 5 ---------- */
+.s5-eyebrow {
+  left: 40px;
+  top: 82px;
+  transition-delay: 0s;
+}
+
+.s5-title {
+  left: 40px;
+  top: 115px;
+  transition-delay: 0.08s;
+}
+
+.s5-lead {
+  left: 43px;
+  top: 247px;
+  transition-delay: 0.16s;
+}
+
+.s5-row-1 {
+  top: 346px;
+  transition-delay: 0.24s;
+}
+
+.s5-row-2 {
+  top: 417px;
+  transition-delay: 0.36s;
+}
+
+.s5-row-3 {
+  top: 488px;
+  transition-delay: 0.48s;
+}
+
+.s5-card {
+  left: 684px;
+  top: 124px;
+  width: 362px;
+  height: 426px;
+  rotate: 2.9deg;
+  transition-delay: 0.25s;
+}
+
+.s5-card .photo {
+  left: 13px;
+  top: 13px;
+  width: 337px;
+  height: 349px;
+  aspect-ratio: 337 / 349;
+}
+
+.s5-card figcaption {
+  top: 381px;
+}
+
+.s5-tape {
+  left: 818px;
+  top: 97px;
+  width: 91px;
+  rotate: -5deg;
+  transition-delay: 0.65s;
+}
+
+/* ---------- Slide 6 ---------- */
+.s6-eyebrow {
+  left: 40px;
+  top: 82px;
+  transition-delay: 0s;
+}
+
+.s6-title {
+  left: 40px;
+  top: 113px;
+  transition-delay: 0.08s;
+}
+
+.s6-lead {
+  left: 40px;
+  top: 188px;
+  transition-delay: 0.16s;
+}
+
+.s6-video {
+  left: 40px;
+  top: 246px;
+  transition-delay: 0.22s;
+}
+
+.s6-note {
+  left: 40px;
+  top: 544px;
+  transition-delay: 0.28s;
+}
+
+.s6-label {
+  left: 40px;
+  top: 564px;
+  transition-delay: 0.3s;
+}
+
+.s6-notebook {
+  left: 694px;
+  top: 240px;
+  transition-delay: 0.34s;
+}
+
+/* ---------- Slide 7 ---------- */
+.s7-eyebrow {
+  left: 40px;
+  top: 82px;
+  transition-delay: 0s;
+}
+
+.s7-title {
+  left: 40px;
+  top: 112px;
+  transition-delay: 0.08s;
+}
+
+.s7-frame-1 {
+  left: 40px;
+  transition-delay: 0.16s;
+}
+
+.s7-frame-2 {
+  left: 397px;
+  transition-delay: 0.3s;
+}
+
+.s7-frame-3 {
+  left: 755px;
+  transition-delay: 0.44s;
+}
+
+.s7-small {
+  left: 40px;
+  top: 421px;
+  transition-delay: 0.3s;
+}
+
+.s7-made {
+  left: 40px;
+  top: 461px;
+  transition-delay: 0.36s;
+}
+
+.s7-credit-1 {
+  left: 40px;
+  transition-delay: 0.4s;
+}
+
+.s7-credit-2 {
+  left: 397px;
+  transition-delay: 0.5s;
+}
+
+.s7-credit-3 {
+  left: 755px;
+  transition-delay: 0.6s;
+}
+
+/* ---------- Phones: stack everything ---------- */
+@media (max-width: 760px) {
+  html {
+    scroll-snap-type: none;
+  }
+
+    .navbar {
+    justify-content: flex-start;
+    gap: 22px;
+    padding: 0 22px;
+    overflow-x: auto;
+  }
+
+  .navbar a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .board {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 22px;
+  }
+
+  .at {
+    position: static;
+    width: auto;
+    white-space: normal;
+  }
+
+  .at br {
+    display: none;
+  }
+
+  .hero-title br {
+    display: block;
+  }
+
+  .tag {
+    text-align: left;
+    margin-top: -12px;
+  }
+
+  .hero-title {
+    font-size: 15vw;
+    line-height: 1;
+  }
+
+  .t44,
+  .t50 {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  .cta {
+    align-self: flex-start;
+  }
+
+  .card {
+    position: relative;
+    height: auto;
+    padding: 12px 12px 16px;
+  }
+
+  .card .photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption,
+  .info {
+    position: static;
+    margin: 12px 6px 0;
+  }
+
+  .tape {
+    display: none;
+  }
+
+  .row {
+    position: relative;
+    height: auto;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    padding-bottom: 12px;
+  }
+
+  .row > * {
+    position: static;
+  }
+
+  .row p {
+    grid-column: 2;
+  }
+
+  .row::after {
+    display: none;
+  }
+
+  .video {
+    position: relative;
+    height: auto;
+    aspect-ratio: 605 / 281;
+  }
+
+  .notebook {
+    height: auto;
+  }
+
+  .notebook blockquote {
+    width: auto;
+  }
+
+  .frame {
+    height: 220px;
+  }
+
+  footer {
+    min-height: 48px;
+  }
+}
